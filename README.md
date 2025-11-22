@@ -1,4 +1,3 @@
-Repository Structure
 microservices-lab/
   ├── order-service/ (app.py, Dockerfile, requirements.txt)
   ├── inventory-service/ (app.py, Dockerfile, requirements.txt)
