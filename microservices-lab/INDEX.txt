@@ -1,0 +1,134 @@
+═══════════════════════════════════════════════════════════════
+  MICROSERVICES LAB 4 - PROJECT INDEX
+  Student: Ruiqi Guo (24200827)
+  Course: COMP41720 Distributed Systems
+═══════════════════════════════════════════════════════════════
+
+📚 START HERE - Documentation Files (Read in Order)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. PROJECT-COMPLETE.md    ⭐ Overview & what has been created
+2. CHEATSHEET.md          📋 One-page quick reference
+3. QUICKSTART.md          🚀 3-step deployment guide
+4. README.md              📖 Complete documentation (main)
+5. API-EXAMPLES.md        🔌 API reference with examples
+6. SUBMISSION.md          ✅ Assignment requirements checklist
+
+💻 Source Code
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+order-service/
+  ├── app.py              (272 lines) - Order management service
+  ├── Dockerfile          - Container configuration
+  └── requirements.txt    - Python dependencies
+
+inventory-service/
+  ├── app.py              (357 lines) - Inventory management service
+  ├── Dockerfile          - Container configuration
+  └── requirements.txt    - Python dependencies
+
+🚢 Deployment Configurations
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+docker-compose.yml        - Docker Compose orchestration
+
+k8s/
+  ├── order-deployment.yaml      - Order service K8s deployment
+  └── inventory-deployment.yaml  - Inventory service K8s deployment
+
+🧪 Testing & Demo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+test.sh                   - Automated test suite (20+ tests)
+demo.sh                   - Interactive demonstration
+
+📊 Architecture
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+architecture-diagram.mermaid  - Visual architecture diagram
+
+🎯 Quick Commands
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Start with Docker Compose (recommended)
+docker-compose up -d
+./test.sh
+
+# Or use Kubernetes
+docker build -t order-service:latest ./order-service
+docker build -t inventory-service:latest ./inventory-service
+kubectl apply -f k8s/
+kubectl port-forward service/order-service 5000:5000 &
+kubectl port-forward service/inventory-service 5001:5001 &
+./test.sh
+
+# Interactive demo
+./demo.sh
+
+📈 Project Statistics
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Total Lines of Code:       629 (Python)
+Total Lines of Docs:      1,933 (Markdown)
+Number of Services:            2 (Order + Inventory)
+REST Endpoints:               15 (across both services)
+Automated Tests:              20+ test scenarios
+Documentation Files:           6 comprehensive guides
+Deployment Options:            3 (Local, Docker, K8s)
+ADRs Documented:               4 architectural decisions
+
+✨ Key Features
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Two-Phase Commit Pattern (Reserve → Confirm)
+✅ Thread-Safe Concurrent Operations
+✅ Automatic Reservation Expiration (15 min)
+✅ Kubernetes Health Probes (liveness + readiness)
+✅ Horizontal Scaling Ready (stateless design)
+✅ Comprehensive Error Handling
+✅ Order Lifecycle Management
+✅ Inventory Anti-Overselling Protection
+
+🏆 Assignment Requirements
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Two distinct microservices implemented
+✅ Well-defined service boundaries with justification
+✅ Inter-service communication (REST + Two-Phase Commit)
+✅ Docker containerization (Dockerfiles for both)
+✅ Kubernetes deployment (with replicas, probes, resources)
+✅ Architectural justification (4 detailed ADRs)
+✅ Clean, well-structured code
+✅ Clear setup and run instructions
+
+🎓 Architectural Highlights
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Synchronous REST API
+   ✓ Immediate consistency for order placement
+   ⚠️ Accepts tight coupling for <1000 req/sec traffic
+
+2. Service Separation (Order vs Inventory)
+   ✓ 10-50x differential scaling during traffic spikes
+   ✓ Independent failure domains
+   ⚠️ Accepts network latency (~10-20ms)
+
+3. Two-Phase Commit Pattern
+   ✓ Prevents overselling through reservations
+   ✓ Automatic rollback via expiration
+   ⚠️ Eventual consistency (~1-2 sec window)
+
+4. In-Memory Storage
+   ✓ Zero configuration for demonstration
+   ✓ Fast development iteration
+   ⚠️ Not production-ready (demo purposes only)
+
+📞 Support & Questions
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Student:  Ruiqi Guo
+ID:       24200827
+Email:    ruiqi.guo@ucdconnect.ie
+Course:   COMP41720 Distributed Systems
+
+═══════════════════════════════════════════════════════════════

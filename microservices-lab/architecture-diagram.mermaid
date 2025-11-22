@@ -1,0 +1,49 @@
+graph TB
+    subgraph Client Layer
+        C[Client Application]
+    end
+    
+    subgraph Kubernetes Cluster
+        subgraph Order Service Deployment
+            OS1[Order Service<br/>Pod 1<br/>Port: 5000]
+            OS2[Order Service<br/>Pod 2<br/>Port: 5000]
+        end
+        
+        subgraph Inventory Service Deployment
+            IS1[Inventory Service<br/>Pod 1<br/>Port: 5001]
+            IS2[Inventory Service<br/>Pod 2<br/>Port: 5001]
+        end
+        
+        OSS[Order Service<br/>ClusterIP Service]
+        ISS[Inventory Service<br/>ClusterIP Service]
+    end
+    
+    subgraph Data Layer
+        OM[(Order Data<br/>In-Memory)]
+        IM[(Inventory Data<br/>In-Memory)]
+    end
+    
+    C -->|HTTP/REST| OSS
+    OSS -->|Load Balance| OS1
+    OSS -->|Load Balance| OS2
+    
+    OS1 -->|Two-Phase Commit| ISS
+    OS2 -->|Two-Phase Commit| ISS
+    
+    ISS -->|Load Balance| IS1
+    ISS -->|Load Balance| IS2
+    
+    OS1 -.->|Manage| OM
+    OS2 -.->|Manage| OM
+    IS1 -.->|Manage| IM
+    IS2 -.->|Manage| IM
+    
+    style C fill:#e1f5ff
+    style OS1 fill:#ffe1e1
+    style OS2 fill:#ffe1e1
+    style IS1 fill:#e1ffe1
+    style IS2 fill:#e1ffe1
+    style OSS fill:#ffcccc
+    style ISS fill:#ccffcc
+    style OM fill:#fff4cc
+    style IM fill:#fff4cc
